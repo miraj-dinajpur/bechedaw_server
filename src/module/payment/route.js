@@ -1,0 +1,10 @@
+import express from "express";
+import { createCheckout, checkoutVerify, syncPayment, getMyPayments } from "./controller.js";
+import { verifyToken } from "../../middleware/verifyToken.js";
+import { verifyBuyer } from "../../middleware/verifyBuyer.js";
+const router = express.Router();
+router.post("/create-checkout", verifyToken, verifyBuyer, createCheckout);
+router.post("/checkout-verify", verifyToken, verifyBuyer, checkoutVerify);
+router.get("/order/:orderId/sync", verifyToken, syncPayment);
+router.get("/my", verifyToken, verifyBuyer, getMyPayments);
+export default router;

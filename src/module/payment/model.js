@@ -1,0 +1,10 @@
+import { ObjectId } from "mongodb";
+import { getDB } from "../../config/db.js";
+const coll = () => getDB().collection("payments");
+export const createPaymentInDB = (d) => coll().insertOne(d);
+export const getPaymentBySessionInDB = (sessionId) => coll().findOne({ sessionId });
+export const getPaymentByOrderInDB = (orderId) => coll().findOne({ orderId: String(orderId) });
+export const getPaymentsByBuyerInDB = (buyerId) => coll().find({ buyerId: String(buyerId) }).sort({ createdAt: -1 }).toArray();
+export const updatePaymentBySessionInDB = (sessionId, d) => coll().updateOne({ sessionId }, { $set: d });
+export const updatePaymentByOrderInDB = (orderId, d) => coll().updateOne({ orderId: String(orderId) }, { $set: d });
+export { ObjectId };
