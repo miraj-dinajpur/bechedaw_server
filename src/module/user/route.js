@@ -1,10 +1,11 @@
 import express from "express";
-import { getMe, updateMe, getMyStats, toggleWishlist, getWishlist, getPublicSeller, getNotifications, markNotificationsRead } from "./controller.js";
+import { getMe, updateMe, getMyStats, getSellerStats, toggleWishlist, getWishlist, getPublicSeller, getNotifications, markNotificationsRead } from "./controller.js";
 import { verifyToken } from "../../middleware/verifyToken.js";
 const router = express.Router();
 router.get("/me", verifyToken, getMe);
 router.patch("/me", verifyToken, updateMe);
 router.get("/me/stats", verifyToken, getMyStats);
+router.get("/me/seller-stats", verifyToken, getSellerStats);
 router.get("/me/wishlist", verifyToken, getWishlist);
 router.post("/me/wishlist", verifyToken, toggleWishlist);
 router.get("/notifications", verifyToken, getNotifications);

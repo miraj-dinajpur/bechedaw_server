@@ -76,3 +76,26 @@ export async function markNotificationsRead(req, res) {
     res.json({ success: true });
   } catch (e) { res.status(500).json({ success: false, message: e.message }); }
 }
+
+export async function getSellerStats(req, res) {
+  try {
+    const db = getDB();
+    const sellerId = String(req.dbUser._id);
+    const [rev] = await db.collection("payments").aggregate([
+      { $match: { sellerId, status: "paid" } }, { $group: { _id: null, total: { $sum: "$amount" } } },
+    ]).toArray();
+    const byStatus = await db.collection("listings").aggregate([
+      { $match: { sellerId } }, { $group: { _id: "$status", n: { $sum: 1 } } },
+    ]).toArray();
+    const monthlySales = await db.collection("orders").aggregate([
+      { $match: { sellerId, paymentStatus: "paid" } },
+      { $group: { _id: { $dateToString: { format: "%Y-%m", date: "$createdAt" } }, total: { $sum: "$amount" }, n: { $sum: 1 } } },
+      { $sort: { _id: 1 } }, { $limit: 12 },
+    ]).toArray();
+    const totalOrders = await db.collection("orders").countDocuments({ sellerId });
+    const pendingShipments = await db.collection("orders").countDocuments({ sellerId, status: "confirmed", paymentStatus: "paid" });
+    const totalListings = await db.collection("listings").countDocuments({ sellerId });
+    const recentOrders = await db.collection("orders").find({ sellerId }).sort({ createdAt: -1 }).limit(5).toArray();
+    res.json({ success: true, stats: { totalListings, totalOrders, totalRevenue: rev?.total || 0, pendingShipments, listingStatus: byStatus, monthlySales }, recentOrders });
+  } catch (e) { res.status(500).json({ success: false, message: e.message }); }
+}
