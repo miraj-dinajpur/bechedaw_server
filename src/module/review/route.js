@@ -1,0 +1,10 @@
+import express from "express";
+import { createReview, getMyReviews, getSellerReviews, getReviewForOrder } from "./controller.js";
+import { verifyToken } from "../../middleware/verifyToken.js";
+import { verifyBuyer } from "../../middleware/verifyBuyer.js";
+const router = express.Router();
+router.post("/", verifyToken, verifyBuyer, createReview);
+router.get("/my", verifyToken, verifyBuyer, getMyReviews);
+router.get("/seller/:sellerId", getSellerReviews);
+router.get("/order/:orderId", verifyToken, getReviewForOrder);
+export default router;
