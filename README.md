@@ -14,7 +14,7 @@ notifications and MongoDB aggregation analytics.
 [![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)](https://cloudinary.com)
 [![JWT](https://img.shields.io/badge/JWT-JWKS-312E81?style=for-the-badge)](https://www.better-auth.com)
 
-**Live API:** _Deployment in progress — Render URL will be added here_ (`/api/health`) · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client)
+**Live API:** [bechedaw-server-f8ou.onrender.com](https://bechedaw-server-f8ou.onrender.com) (`/api/health`) · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client)
 
 <img src="https://raw.githubusercontent.com/miraj-dinajpur/bechedaw_client/main/docs/screenshots/browse.jpg" alt="Bechedaw browse listings" width="920">
 
