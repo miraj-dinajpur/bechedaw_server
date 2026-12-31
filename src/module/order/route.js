@@ -1,0 +1,13 @@
+import express from "express";
+import { getMyOrders, getSellerSales, getOrderById, cancelOrder, markDelivered, sellerShipOrder } from "./controller.js";
+import { verifyToken } from "../../middleware/verifyToken.js";
+import { verifyBuyer } from "../../middleware/verifyBuyer.js";
+import { verifySeller } from "../../middleware/verifySeller.js";
+const router = express.Router();
+router.get("/my", verifyToken, verifyBuyer, getMyOrders);
+router.get("/seller/incoming", verifyToken, verifySeller, getSellerSales);
+router.get("/:id", verifyToken, getOrderById);
+router.patch("/:id/cancel", verifyToken, verifyBuyer, cancelOrder);
+router.patch("/:id/deliver", verifyToken, markDelivered);
+router.patch("/seller/:id/ship", verifyToken, verifySeller, sellerShipOrder);
+export default router;
