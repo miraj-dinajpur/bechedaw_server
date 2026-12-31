@@ -12,9 +12,9 @@ notifications and MongoDB aggregation analytics.
 [![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white)](https://www.mongodb.com)
 [![Stripe](https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com)
 [![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)](https://cloudinary.com)
-[![JWT](https://img.shields.io/badge/JWT-JWKS-14532D?style=for-the-badge)](https://www.better-auth.com)
+[![JWT](https://img.shields.io/badge/JWT-JWKS-312E81?style=for-the-badge)](https://www.better-auth.com)
 
-**Live API:** _TODO — add Render URL after deployment_ (`/api/health`) · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client)
+**Live API:** _Deployment in progress — Render URL will be added here_ (`/api/health`) · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client)
 
 <img src="https://raw.githubusercontent.com/miraj-dinajpur/bechedaw_client/main/docs/screenshots/browse.jpg" alt="Bechedaw browse listings" width="920">
 
@@ -47,12 +47,12 @@ notifications and MongoDB aggregation analytics.
 | Group | Endpoints |
 |---|---|
 | Public | `GET /listings` (search/filter/sort/page) · `/listings/featured` · `/listings/locations` · `/listings/:id` · `/categories` |
-| User | `GET/PATCH /users/me` · `/users/me/stats` · `/users/me/seller-stats` · `/users/me/wishlist` (GET/POST toggle) · `/users/notifications` · `GET /users/:id/public` |
+| User | `GET/PATCH /users/me` · `/users/me/stats` · `/users/me/seller-stats` · `/users/me/wishlist` (GET/POST toggle) · `GET /users/notifications` + `PATCH /users/notifications/read` · `GET /users/:id/public` |
 | Seller | `POST /listings` · `GET /listings/seller/mine` · `PUT/DELETE /listings/seller/:id` · `GET /orders/seller/incoming` · `PATCH /orders/seller/:id/ship` |
-| Buyer | `POST /payments/create-checkout` · `POST /payments/checkout-verify` · `GET /payments/order/:orderId/sync` · `GET /orders/my` · `PATCH /orders/:id/cancel` · `PATCH /orders/:id/deliver` · `POST /reviews` · `GET /reviews/my` |
+| Buyer | `POST /payments/create-checkout` · `POST /payments/checkout-verify` · `GET /payments/order/:orderId/sync` · `GET /payments/my` · `GET /orders/my` · `GET /orders/:id` · `PATCH /orders/:id/cancel` · `PATCH /orders/:id/deliver` · `POST /reviews` · `GET /reviews/my` · `GET /reviews/seller/:sellerId` · `GET /reviews/order/:orderId` |
 | Seller application | `POST /seller-applications` · `GET /seller-applications/my` |
 | Uploads | `POST /upload/image` (authenticated, multipart) |
-| Admin | `GET /admin/stats` · `/admin/users` (+ban, promote-seller) · `/admin/sellers` · `/admin/applications` (+review) · `/admin/listings` (+status, delete) · `/admin/orders` (+refund) · `/admin/transactions` · `/admin/reviews` (delete) |
+| Admin | `GET /admin/stats` · `/admin/users` (+ban, promote-seller) · `/admin/sellers` · `/admin/applications` (+review) · `/admin/listings` (+status, delete) · `/admin/orders` (+refund) · `/admin/transactions` · `/admin/reviews` (delete) · `POST/PATCH/DELETE /categories` |
 
 Errors: `401` missing/invalid token · `403` wrong role/banned/not-owner/pending-seller · `400` validation · `404` not found · `409` duplicates. Success shape: `{ success: true, … }`.
 
@@ -61,7 +61,7 @@ Errors: `401` missing/invalid token · `403` wrong role/banned/not-owner/pending
 ## 🚀 Run Locally
 
 ```bash
-git clone <this-repo-url> && cd app
+git clone https://github.com/miraj-dinajpur/bechedaw_server.git && cd bechedaw_server
 cp .env.example .env     # fill values below
 npm install
 node scripts/seed-categories.mjs   # optional: 8 starter categories
@@ -79,7 +79,7 @@ npm run dev              # http://localhost:8000
 | `CLOUDINARY_URL` | Cloudinary credentials (server-side only) |
 | `PORT` | Server port (Render sets automatically) |
 
-> **JWX note:** no separate JWT secret — Better Auth signs with `BETTER_AUTH_SECRET`
+> **JWT note:** no separate JWT secret — Better Auth signs with `BETTER_AUTH_SECRET`
 > (client env); this server verifies via the public JWKS at `<CLIENT_URL>/api/auth/jwks`.
 
 ## 💳 Payment Flow (no webhook)
@@ -101,7 +101,7 @@ src/
 ├── middleware/            # databaseMiddleware · verifyToken · verifyAdmin · verifySeller · verifyBuyer
 ├── utils/                 # helpers (ids, cleanUser) · notify
 └── module/<name>/         # model.js (queries) · controller.js (req/res) · route.js (endpoints+guards)
-    user · category · listing · order · payment · review · sellerApplication · admin · upload
+    user · category · listing · order · payment · review · sellerApplication · admin · upload (route-only)
 ```
 
 ## 🌐 Deployment (Render)
