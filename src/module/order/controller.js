@@ -2,7 +2,7 @@ import { ObjectId } from "mongodb";
 import { getDB } from "../../config/db.js";
 import { isValidId } from "../../utils/helpers.js";
 import { notify } from "../../utils/notify.js";
-import { getOrderByIdFromDB, getOrdersByBuyerFromDB, getOrdersBySellerFromDB, updateOrderInDB, transitionOrderInDB } from "./model.js";
+import { getOrderByIdFromDB, getOrdersByBuyerFromDB, getOrdersBySellerFromDB, transitionOrderInDB } from "./model.js";
 async function enrichOrders(orders) {
   const db = getDB();
   const ids = [...new Set(orders.flatMap((o) => [o.buyerId, o.sellerId]))].filter(isValidId);

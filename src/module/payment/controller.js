@@ -1,5 +1,4 @@
 import Stripe from "stripe";
-import { ObjectId } from "mongodb";
 import { getDB } from "../../config/db.js";
 import { isValidId } from "../../utils/helpers.js";
 import { notify } from "../../utils/notify.js";
@@ -102,7 +101,7 @@ export async function checkoutVerify(req, res) {
     }
     await updateOrderInDB(payment.orderId, { status: "confirmed", paymentStatus: "paid", updatedAt: new Date() });
     // Mark listing sold so it cannot be bought twice
-    try { await updateListingInDB(payment.listingId, { status: "sold", updatedAt: new Date() }); } catch {}
+    try { await updateListingInDB(payment.listingId, { status: "sold", updatedAt: new Date() }); } catch { /* listing may already be sold/deleted */ }
     await notify(payment.sellerId, "New sale!", `Payment received for "${meta.productTitle || "your listing"}". Please ship the item.`, "success");
     await notify(payment.buyerId, "Payment successful", "Your payment was verified. The seller will ship your item soon.", "success");
     res.json({ success: true, message: "Payment verified successfully", orderId: payment.orderId });

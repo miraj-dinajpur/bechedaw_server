@@ -27,7 +27,7 @@ export async function verifyToken(req, res, next) {
     if (dbUser.isBanned) return res.status(403).json({ success: false, message: "Your account has been banned" });
     req.dbUser = dbUser;
     next();
-  } catch (error) {
+  } catch {
     return res.status(401).json({ success: false, message: "Invalid or expired token" });
   }
 }

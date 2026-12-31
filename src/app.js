@@ -29,7 +29,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use((req, res) => res.status(404).json({ success: false, message: "Route not found" }));
 // Centralized error handler
-app.use((err, req, res, next) => {
+app.use((err, req, res, _next) => {
   console.error("[api]", err);
   res.status(err.status || 500).json({ success: false, message: err.message || "Server error" });
 });

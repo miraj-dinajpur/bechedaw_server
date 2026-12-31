@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import { getDB } from "../../config/db.js";
 const coll = () => getDB().collection("reviews");
 export const createReviewInDB = (d) => coll().insertOne(d);
