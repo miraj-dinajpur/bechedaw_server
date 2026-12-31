@@ -14,9 +14,9 @@ notifications and MongoDB aggregation analytics.
 [![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=for-the-badge&logo=cloudinary&logoColor=white)](https://cloudinary.com)
 [![JWT](https://img.shields.io/badge/JWT-JWKS-14532D?style=for-the-badge)](https://www.better-auth.com)
 
-**Live API:** _TODO — add Render URL after deployment_ (`/api/health`) · **Client Repo:** _TODO after creating GitHub repo_
+**Live API:** _TODO — add Render URL after deployment_ (`/api/health`) · **Client Repository:** [github.com/miraj-dinajpur/bechedaw_client](https://github.com/miraj-dinajpur/bechedaw_client)
 
-<!-- Screenshot: see the client repo README (docs/screenshots/browse.jpg) once the GitHub repos are created. -->
+<img src="https://raw.githubusercontent.com/miraj-dinajpur/bechedaw_client/main/docs/screenshots/browse.jpg" alt="Bechedaw browse listings" width="920">
 
 </div>
 
